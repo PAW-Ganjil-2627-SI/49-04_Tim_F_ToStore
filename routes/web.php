@@ -264,3 +264,8 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::get('/pesanan/{id}/cod', [OrderController::class, 'cod'])
         ->name('customer.pesanan.cod');
 });
+
+
+Route::get('/api/ekspedisi', function () {
+    return Ekspedisi::all();
+});
