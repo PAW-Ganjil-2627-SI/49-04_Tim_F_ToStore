@@ -255,3 +255,8 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::get('/pesanan/{id}/cod', [OrderController::class, 'cod'])
         ->name('customer.pesanan.cod');
 });
+
+// API untuk menampilkan seluruh data produk
+Route::get('/api/products', function () {
+    return \App\Models\Product::all();
+});
