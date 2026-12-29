@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -265,7 +264,12 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
         ->name('customer.pesanan.cod');
 });
 
+// API untuk menampilkan seluruh data produk
+Route::get('/api/products', function () {
+    return \App\Models\Product::all();
+});
 
+// API untuk menampilkan seluruh data ekspedisi
 Route::get('/api/ekspedisi', function () {
-    return Ekspedisi::all();
+    return \App\Models\Ekspedisi::all();
 });
