@@ -3,35 +3,62 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class EkspedisisTableSeeder extends Seeder
 {
-
-    /**
-     * Auto generated seed file
-     *
-     * @return void
-     */
-    public function run()
+    public function run(): void
     {
-        
-
-        \DB::table('ekspedisis')->delete();
-        
-        \DB::table('ekspedisis')->insert(array (
-            0 => 
-            array (
-                'id' => 1,
+        $dataEkspedisi = [
+            [
                 'nama_ekspedisi' => 'SiCepat',
                 'layanan' => 'Reguler',
                 'zona' => 'Jawa',
                 'tarif' => 15000,
                 'estimasi' => '3 hari',
-                'created_at' => '2026-12-08 02:34:06',
-                'updated_at' => '2026-12-08 02:34:06',
-            ),
-        ));
-        
-        
+            ],
+            [
+                'nama_ekspedisi' => 'J&T',
+                'layanan' => 'Express',
+                'zona' => 'Jawa',
+                'tarif' => 18000,
+                'estimasi' => '2 hari',
+            ],
+            [
+                'nama_ekspedisi' => 'JNE',
+                'layanan' => 'Reguler',
+                'zona' => 'Bali',
+                'tarif' => 25000,
+                'estimasi' => '4 hari',
+            ],
+            [
+                'nama_ekspedisi' => 'AnterAja',
+                'layanan' => 'Reguler',
+                'zona' => 'Luar Jawa',
+                'tarif' => 30000,
+                'estimasi' => '5 hari',
+            ],
+            [
+                'nama_ekspedisi' => 'Ninja Xpress',
+                'layanan' => 'Express',
+                'zona' => 'Jawa',
+                'tarif' => 22000,
+                'estimasi' => '1 hari',
+            ],
+        ];
+
+        foreach ($dataEkspedisi as $data) {
+            DB::table('ekspedisis')->updateOrInsert(
+                [
+                    'nama_ekspedisi' => $data['nama_ekspedisi'],
+                    'layanan' => $data['layanan'],
+                    'zona' => $data['zona'],
+                ],
+                array_merge($data, [
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ])
+            );
+        }
     }
 }
