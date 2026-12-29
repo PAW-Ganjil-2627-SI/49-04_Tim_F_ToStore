@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -12,6 +11,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AlamatPengirimanController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\Admin\AdminUserController;
 use App\Models\AlamatPengiriman;
 use App\Models\Product;
 use App\Models\Category;
@@ -82,6 +82,14 @@ Route::prefix('admin')->middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('brands', BrandController::class);
     Route::resource('products', ProductController::class);
     Route::resource('ekspedisi', EkspedisiController::class);
+    Route::get('/users', [AdminUserController::class, 'index'])
+        ->name('admin.users.index');
+
+    Route::get('/users/create', [AdminUserController::class, 'create'])
+        ->name('admin.users.create');
+
+    Route::post('/users', [AdminUserController::class, 'store'])
+        ->name('admin.users.store');
 });
 
 Route::get('/customer/checkout', function () {
@@ -259,4 +267,9 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
 // API untuk menampilkan seluruh data produk
 Route::get('/api/products', function () {
     return \App\Models\Product::all();
+});
+
+// API untuk menampilkan seluruh data ekspedisi
+Route::get('/api/ekspedisi', function () {
+    return \App\Models\Ekspedisi::all();
 });

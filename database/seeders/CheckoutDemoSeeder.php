@@ -7,16 +7,12 @@ use App\Models\Voucher;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
-/**
- * Data contoh untuk fitur diskon/checkout (jalankan manual):
- *   php artisan db:seed --class=CheckoutDemoSeeder
- * Aman dijalankan berulang (pakai updateOrInsert / firstOrCreate).
- */
+
 class CheckoutDemoSeeder extends Seeder
 {
     public function run(): void
     {
-        // Voucher
+        
         $vouchers = [
             ['kode' => 'HEMAT10',  'nama' => 'Diskon 10%', 'persen' => 10, 'min_belanja' => 100000],
             ['kode' => 'HEMAT20',  'nama' => 'Diskon 20%', 'persen' => 20, 'min_belanja' => 500000],
@@ -26,7 +22,7 @@ class CheckoutDemoSeeder extends Seeder
             Voucher::updateOrCreate(['kode' => $v['kode']], $v + ['aktif' => true]);
         }
 
-        // Produk contoh (hanya jika tabel products masih kosong; products.category_id wajib terisi)
+        
         if (Product::count() === 0) {
             $now = now();
             $categoryId = DB::table('categories')->where('slug', 'umum')->value('id')
